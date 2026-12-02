@@ -2,8 +2,7 @@ name: Run Tests test
 
 on:
   push:
-  dispatch:
-
+ 
 jobs:
   test:
     runs-on: ubuntu-latest
