@@ -10,15 +10,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v3
       - name: Python Setup
-        uses: actions/setup-python@v1
+        uses: actions/setup-python@v3
         with:
-          python-version: 3.7
+          python-version: 3.11
 
-      - name: Setup Poetry
-        uses: Gr1N/setup-poetry@v7
+      - name: Install Poetry
+        run: |
+          curl -sSL https://install.python-poetry.org | python3 -
 
-      - name: Run poetry install
-        run: poetry install
+      - name: Add Poetry to PATH
+        run: echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       - name: Collect Coverages
         run: poetry run python -m pytest --cov --cov-report=term --cov-report=html
