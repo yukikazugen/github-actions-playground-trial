@@ -22,6 +22,9 @@ jobs:
       - name: Add Poetry to PATH
         run: echo "$HOME/.local/bin" >> $GITHUB_PATH
 
+      - name: Install dependencies
+        run: poetry install
+
       - name: Collect Coverages
         run: poetry run python -m pytest --cov --cov-report=term --cov-report=html
 
