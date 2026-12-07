@@ -6,7 +6,7 @@ def add(a: int, b: int) -> int:
 
 
 def mul(a: int, b: int) -> int:
-    return a + b  # あえて＋のままにしておく
+    return a * b
 
 
 def main():
